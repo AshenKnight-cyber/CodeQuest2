@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-midnight-950: #080e1d;
+  --color-midnight-900: #0d162a;
+  --color-midnight-800: #16233f;
+  --color-midnight-700: #22345a;
+  --color-forest-900: #0d2b22;
+  --color-forest-700: #185741;
+  --color-forest-500: #248a63;
+  --color-parchment-50: #fbf6ea;
+  --color-parchment-100: #f3e9d2;
+  --color-parchment-200: #e5d5b3;
+  --color-gold-300: #f5d27a;
+  --color-gold-400: #e5b74d;
+  --color-gold-500: #c89328;
+  --color-gold-600: #9f6f16;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #080e1d;
+    color: #fbf6ea;
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e5b74d;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fantasy panel surfaces */
+.quest-panel {
+  background: linear-gradient(180deg, rgba(22, 35, 63, 0.94) 0%, rgba(13, 22, 42, 0.97) 100%);
+  border: 1px solid rgba(229, 183, 77, 0.28);
+  box-shadow:
+    0 14px 34px rgba(4, 8, 18, 0.55),
+    inset 0 1px 0 rgba(245, 210, 122, 0.14);
+}
+
+.parchment-panel {
+  background: linear-gradient(180deg, #fbf6ea 0%, #f3e9d2 100%);
+  color: #1c1917;
+  border: 1px solid #d5bd8a;
+  box-shadow:
+    0 12px 30px rgba(6, 10, 22, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.gold-cta {
+  background: linear-gradient(180deg, #f2cb6c 0%, #c89328 100%);
+  color: #161107;
+  border: 1px solid #fae099;
+  box-shadow:
+    0 6px 18px rgba(200, 147, 40, 0.35),
+    inset 0 1px 0 rgba(255, 250, 232, 0.65);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
+}
+
+.gold-cta:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 8px 24px rgba(229, 183, 77, 0.45),
+    inset 0 1px 0 rgba(255, 250, 232, 0.8);
+}
+
+.gold-cta:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gold-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Animations (compositor-only: transform & opacity) */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes runePulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bossShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(8px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes victoryRise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes crystalBreath {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 180% center;
+  }
+  100% {
+    background-position: -180% center;
+  }
+}
+
+@keyframes dashMarch {
+  from {
+    stroke-dashoffset: 38;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pinBeacon {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes emberDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, 24px, 0px) scale(0.6);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -110px, 0px) scale(1.1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-rune-pulse {
+  animation: runePulse 2.4s ease-in-out infinite;
+}
+
+.animate-boss-shake {
+  animation: bossShake 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-victory-rise {
+  animation: victoryRise 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 22s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinReverseSlow 16s linear infinite;
+}
+
+.animate-crystal-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crystalBreath 2.6s ease-in-out infinite;
+}
+
+.logo-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #fbf6ea 0%,
+    #fbf6ea 36%,
+    #fae099 48%,
+    #ffffff 52%,
+    #e5b74d 60%,
+    #fbf6ea 72%,
+    #fbf6ea 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.5s ease-in-out infinite;
+}
+
+.animate-dash-march {
+  animation: dashMarch 2.2s linear infinite;
+}
+
+.animate-pin-beacon {
+  animation: pinBeacon 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ember-drift {
+  animation: emberDrift 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-rune-pulse,
+  .animate-boss-shake,
+  .animate-victory-rise,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-crystal-breath,
+  .logo-shimmer-text,
+  .animate-dash-march,
+  .animate-pin-beacon,
+  .animate-ember-drift {
+    animation: none !important;
+  }
+  .logo-shimmer-text {
+    color: #fbf6ea;
+    background: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
